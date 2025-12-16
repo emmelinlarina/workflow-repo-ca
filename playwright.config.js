@@ -7,4 +7,10 @@ export default defineConfig({
     baseURL: "http://localhost:3000",
     headless: true,
   },
+  webServer: {
+    command: "npm run serve",
+    url: "http://localhost:3000",
+    reuseExistingServer: !process.env.CI,
+    timeout: 120000,
+  },
 });

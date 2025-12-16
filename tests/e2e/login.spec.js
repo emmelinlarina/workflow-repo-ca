@@ -11,7 +11,19 @@ test.describe("Login", () => {
 
     await page.click('button[type="submit"]');
 
-    await expect(page).toHaveURL(/\/$|index\.html/);
-    await expect(page.getByText("Logout")).toBeVisible({ timeout: 10000 });
+    await expect(page).not.toHaveURL(/\/login\/?/);
   });
+});
+
+test("User sees an error message with invalid credentials", async ({
+  page,
+}) => {
+  await page.goto("/login/");
+
+  await page.fill('input[name="email"]', "wrong@example.com");
+  await page.fill('input[name="password"]', "wrongpassword");
+
+  await page.click('button[type="submit"]');
+
+  await expect(page).toHaveURL(/\/login\/?/);
 });

@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "npx tailwindcss -i ./css/input.css -o ./css/style.css --watch",
-    "serve": "npx serve .",
+    "serve": "npx serve . -l 3000",
     "prepare": "husky install",
     "test": "vitest",
     "test:unit": "vitest run",
