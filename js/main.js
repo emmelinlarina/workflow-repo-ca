@@ -23,4 +23,8 @@ function initializeApp() {
   }
 }
 
+//testing eslint
+const x = 1;
+console.log(x);
+
 initializeApp();
